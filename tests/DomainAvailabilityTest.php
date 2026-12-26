@@ -5,8 +5,9 @@ namespace Helge\Tests;
 use Helge\Client\SimpleWhoisClient;
 use Helge\Loader\JsonLoader;
 use Helge\Service\DomainAvailability;
+use PHPUnit\Framework\TestCase;
 
-class DomainAvailabilityTest extends \PHPUnit_Framework_TestCase
+class DomainAvailabilityTest extends TestCase
 {
     /**
      * @var \Helge\Service\DomainAvailability
@@ -18,7 +19,7 @@ class DomainAvailabilityTest extends \PHPUnit_Framework_TestCase
      */
     protected $jsonLoader;
 
-    public function setup()
+    protected function setUp(): void
     {
         $whoisClient = new SimpleWhoisClient();
         $this->jsonLoader = new JsonLoader("src/data/servers.json");
@@ -63,6 +64,14 @@ class DomainAvailabilityTest extends \PHPUnit_Framework_TestCase
         $this->expectExceptionMessage('No WHOIS entry was found for that TLD');
 
         $this->getService()->isAvailable('bar.app');
+    }
+
+    public function testInvalidTld()
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('Invalid TLD');
+
+        $this->getService()->isAvailable('example.notarealtld12345');
     }
 
 

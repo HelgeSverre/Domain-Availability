@@ -3,15 +3,16 @@
 namespace Helge\Tests;
 
 use Helge\Client\SimpleWhoisClient;
+use PHPUnit\Framework\TestCase;
 
-class SimpleWhoisClientTest extends \PHPUnit_Framework_TestCase
+class SimpleWhoisClientTest extends TestCase
 {
     /**
      * @var \Helge\Client\WhoisClientInterface
      */
     protected $whoisClient;
 
-    public function setup()
+    protected function setUp(): void
     {
         $this->whoisClient = new SimpleWhoisClient();
     }

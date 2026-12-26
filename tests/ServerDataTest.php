@@ -5,11 +5,13 @@ namespace Helge\Tests;
 use Helge\Client\SimpleWhoisClient;
 use Helge\Loader\JsonLoader;
 use Helge\Service\DomainAvailability;
+use PHPUnit\Framework\Attributes\DataProvider;
+use PHPUnit\Framework\TestCase;
 
 /**
  * This class specifies functional tests that check that the servers in the included 'data/servers.json' works correctly
  */
-class ServerDataTest extends \PHPUnit_Framework_TestCase
+class ServerDataTest extends TestCase
 {
     /**
      * @var \Helge\Service\DomainAvailability
@@ -21,7 +23,7 @@ class ServerDataTest extends \PHPUnit_Framework_TestCase
      */
     protected $jsonLoader;
 
-    public function setup()
+    protected function setUp(): void
     {
         $whoisClient = new SimpleWhoisClient();
         $this->jsonLoader = new JsonLoader("src/data/servers.json");
@@ -35,8 +37,8 @@ class ServerDataTest extends \PHPUnit_Framework_TestCase
      * @param string $availableDomain
      *
      * @throws \Exception
-     * @dataProvider availableDomainsProvider
      */
+    #[DataProvider('availableDomainsProvider')]
     public function testAvailableDomains($availableDomain)
     {
         $this->assertTrue(
@@ -51,7 +53,7 @@ class ServerDataTest extends \PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public function availableDomainsProvider()
+    public static function availableDomainsProvider()
     {
         $loader = new JsonLoader("src/data/servers.json");
         $cases = array();
@@ -70,8 +72,8 @@ class ServerDataTest extends \PHPUnit_Framework_TestCase
      * @param string $tld
      *
      * @throws \Exception
-     * @dataProvider nonAvailableDomainsProvider
      */
+    #[DataProvider('nonAvailableDomainsProvider')]
     public function testNonAvailableDomains($testDomain, $tld)
     {
         $this->assertFalse(
@@ -88,7 +90,7 @@ class ServerDataTest extends \PHPUnit_Framework_TestCase
      *
      * @return array
      */
-    public function nonAvailableDomainsProvider()
+    public static function nonAvailableDomainsProvider()
     {
         return array(
             array('example.com', 'com'), // rfc2606

@@ -3,8 +3,9 @@
 namespace Helge\Tests;
 
 use Helge\Loader\JsonLoader;
+use PHPUnit\Framework\TestCase;
 
-class JsonLoaderTest extends \PHPUnit_Framework_TestCase
+class JsonLoaderTest extends TestCase
 {
     /**
      * This test ensures that the Load function of the JsonLoader returns a non-empty array when loading the bundled servers.son

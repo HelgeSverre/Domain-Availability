@@ -5,11 +5,7 @@ namespace Helge\Service;
 
 use Helge\Client\WhoisClientInterface;
 use Helge\Loader\LoaderInterface;
-use Pdp\Cache;
-use Pdp\CurlHttpClient;
-use Pdp\Manager;
-use Pdp\Parser;
-use Pdp\PublicSuffixListManager;
+use Pdp\Rules;
 
 class DomainAvailability
 {
@@ -17,12 +13,18 @@ class DomainAvailability
     protected $whoisClient;
     protected $loader;
     protected $servers;
+    protected $publicSuffixListPath;
+    protected $rules;
 
-    public function __construct(WhoisClientInterface $whoisClient, LoaderInterface $loader)
-    {
+    public function __construct(
+        WhoisClientInterface $whoisClient,
+        LoaderInterface $loader,
+        ?string $publicSuffixListPath = null
+    ) {
         $this->whoisClient = $whoisClient;
         $this->loader = $loader;
         $this->servers = $loader->load();
+        $this->publicSuffixListPath = $publicSuffixListPath ?? __DIR__ . '/../data/public_suffix_list.dat';
     }
 
 
@@ -102,17 +104,19 @@ class DomainAvailability
      */
     private function parse($domain)
     {
-        $manager = new Manager(new Cache(), new CurlHttpClient());
-        $rules = $manager->getRules();
-        $domain = $rules->resolve($domain);
+        if ($this->rules === null) {
+            $this->rules = Rules::fromPath($this->publicSuffixListPath);
+        }
 
-        if (!$domain->isKnown()) {
+        $resolved = $this->rules->resolve($domain);
+
+        if (!$resolved->suffix()->isKnown()) {
             throw new \InvalidArgumentException("Invalid TLD");
         }
 
         $components = [];
-        $components["tld"]      = $domain->getPublicSuffix($domain);
-        $components["domain"]   = $domain->getRegistrableDomain($domain);
+        $components["tld"]      = $resolved->suffix()->toString();
+        $components["domain"]   = $resolved->registrableDomain()->toString();
 
         return $components;
     }
