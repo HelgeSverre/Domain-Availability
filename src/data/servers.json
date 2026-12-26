@@ -9,11 +9,11 @@
   },
   "org": {
     "server": "whois.pir.org",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "io": {
     "server": "whois.nic.io",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "computer": {
     "server": "whois.donuts.co",
@@ -21,7 +21,7 @@
   },
   "ac": {
     "server": "whois.nic.ac",
-    "not_found": "is available for purchase"
+    "not_found": "Domain not found."
   },
   "academy": {
     "server": "whois.donuts.co",
@@ -37,7 +37,7 @@
   },
   "aero": {
     "server": "whois.aero",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "af": {
     "server": "whois.nic.af",
@@ -45,7 +45,7 @@
   },
   "ag": {
     "server": "whois.nic.ag",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "agency": {
     "server": "whois.donuts.co",
@@ -69,11 +69,11 @@
   },
   "as": {
     "server": "whois.nic.as",
-    "not_found": "Domain Status: Available"
+    "not_found": "No match for "
   },
   "asia": {
     "server": "whois.nic.asia",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "associates": {
     "server": "whois.donuts.co",
@@ -85,7 +85,7 @@
   },
   "au": {
     "server": "whois.audns.net.au",
-    "not_found": "No Data Found"
+    "not_found": "Domain not found."
   },
   "aw": {
     "server": "whois.nic.aw",
@@ -93,7 +93,7 @@
   },
   "ax": {
     "server": "whois.ax",
-    "not_found": "No records matching "
+    "not_found": "Domain not found"
   },
   "az": {
     "server": "whois.az",
@@ -101,7 +101,7 @@
   },
   "bar": {
     "server": "whois.nic.bar",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "is available for registration"
   },
   "bargains": {
     "server": "whois.donuts.co",
@@ -113,11 +113,11 @@
   },
   "berlin": {
     "server": "whois.nic.berlin",
-    "not_found": "% No match"
+    "not_found": "The queried object does not exist"
   },
   "bg": {
     "server": "whois.register.bg",
-    "not_found": "does not exist in database!"
+    "not_found": "registration status: available"
   },
   "bi": {
     "server": "whois1.nic.bi",
@@ -129,11 +129,11 @@
   },
   "biz": {
     "server": "whois.biz",
-    "not_found": "Not found: "
+    "not_found": "No Data Found"
   },
   "bj": {
     "server": "whois.nic.bj",
-    "not_found": "No records matching"
+    "not_found": "Domain Status: No Object Found"
   },
   "blackfriday": {
     "server": "whois.uniregistry.net",
@@ -161,7 +161,7 @@
   },
   "build": {
     "server": "whois.nic.build",
-    "not_found": "No Data Found"
+    "not_found": "DOMAIN NOT FOUND"
   },
   "builders": {
     "server": "whois.donuts.co",
@@ -173,11 +173,11 @@
   },
   "by": {
     "server": "whois.cctld.by",
-    "not_found": "Object does not exist"
+    "not_found": "object does not exist"
   },
   "ca": {
     "server": "whois.cira.ca",
-    "not_found": "Domain status:         available"
+    "not_found": "Not found: "
   },
   "cab": {
     "server": "whois.donuts.co",
@@ -221,7 +221,7 @@
   },
   "ceo": {
     "server": "whois.nic.ceo",
-    "not_found": "Not found:"
+    "not_found": "DOMAIN NOT FOUND"
   },
   "cf": {
     "server": "whois.dot.cf",
@@ -241,11 +241,11 @@
   },
   "ci": {
     "server": "whois.nic.ci",
-    "not_found": "not found"
+    "not_found": "The queried object does not exist"
   },
   "cl": {
     "server": "whois.nic.cl",
-    "not_found": ": no existe"
+    "not_found": ": no entries found"
   },
   "cleaning": {
     "server": "whois.donuts.co",
@@ -261,7 +261,7 @@
   },
   "cn": {
     "server": "whois.cnnic.cn",
-    "not_found": "no matching record."
+    "not_found": "No matching record."
   },
   "co": {
     "server": "whois.nic.co",
@@ -309,7 +309,7 @@
   },
   "coop": {
     "server": "whois.nic.coop",
-    "not_found": "No domain records were found to match"
+    "not_found": "is available for registration"
   },
   "country": {
     "server": "whois-dub.mm-registry.com",
@@ -365,15 +365,15 @@
   },
   "dz": {
     "server": "whois.nic.dz",
-    "not_found": "NO OBJECT FOUND!"
+    "not_found": "No match for domain"
   },
   "ec": {
     "server": "whois.nic.ec",
-    "not_found": "Status: Not Registered"
+    "not_found": "The queried object does not exist"
   },
   "edu": {
     "server": "whois.educause.edu",
-    "not_found": "No Match"
+    "not_found": "The domain name you requested was not found"
   },
   "education": {
     "server": "whois.donuts.co",
@@ -381,7 +381,7 @@
   },
   "ee": {
     "server": "whois.tld.ee",
-    "not_found": "No entries found."
+    "not_found": "Domain not found"
   },
   "email": {
     "server": "whois.donuts.co",
@@ -457,7 +457,7 @@
   },
   "fo": {
     "server": "whois.nic.fo",
-    "not_found": "No entries found."
+    "not_found": "DOMAIN NOT FOUND"
   },
   "foo": {
     "server": "domain-registry-whois.l.google.com",
@@ -469,7 +469,7 @@
   },
   "fr": {
     "server": "whois.nic.fr",
-    "not_found": "No entries found"
+    "not_found": "%% NOT FOUND"
   },
   "frogans": {
     "server": "whois-frogans.nic.fr",
@@ -477,7 +477,7 @@
   },
   "fun": {
     "server": "whois.nic.fun",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "is available for registration"
   },
   "futbol": {
     "server": "whois.unitedtld.com",
@@ -493,11 +493,11 @@
   },
   "gd": {
     "server": "whois.nic.gd",
-    "not_found": "not found..."
+    "not_found": "DOMAIN NOT FOUND"
   },
   "gg": {
     "server": "whois.gg",
-    "not_found": "Domain Status: No Object Found"
+    "not_found": "NOT FOUND"
   },
   "gi": {
     "server": "whois2.afilias-grs.net",
@@ -509,7 +509,7 @@
   },
   "gl": {
     "server": "whois.nic.gl",
-    "not_found": "Domain Status: No Object Found"
+    "not_found": "DOMAIN NOT FOUND"
   },
   "glass": {
     "server": "whois.donuts.co",
@@ -521,7 +521,7 @@
   },
   "gov": {
     "server": "whois.dotgov.gov",
-    "not_found": "MATCH"
+    "not_found": "Domain not found."
   },
   "gq": {
     "server": "whois.dominio.gq",
@@ -577,7 +577,7 @@
   },
   "hr": {
     "server": "whois.dns.hr",
-    "not_found": "ERROR: no entries found"
+    "not_found": "%ERROR: No entries found"
   },
   "ht": {
     "server": "whois.nic.ht",
@@ -619,7 +619,7 @@
     "server": "whois.unitedtld.com",
     "not_found": "Domain not found."
   },
-	"in": {
+  "in": {
     "server": "whois.registry.in",
     "not_found": "No Data Found"
   },
@@ -677,7 +677,7 @@
   },
   "je": {
     "server": "whois.je",
-    "not_found": "Domain Status: No Object Found"
+    "not_found": "NOT FOUND"
   },
   "jobs": {
     "server": "jobswhois.verisign-grs.com",
@@ -693,7 +693,7 @@
   },
   "ke": {
     "server": "whois.kenic.or.ke",
-    "not_found": "Status: Not Registered"
+    "not_found": "The queried object does not exist"
   },
   "kg": {
     "server": "whois.domain.kg",
@@ -765,7 +765,7 @@
   },
   "lt": {
     "server": "whois.domreg.lt",
-    "not_found": "Status:          available"
+    "not_found": "Status:\t\t\tavailable"
   },
   "lu": {
     "server": "whois.dns.lu",
@@ -773,7 +773,7 @@
   },
   "luxury": {
     "server": "whois.nic.luxury",
-    "not_found": "No Data Found"
+    "not_found": "DOMAIN NOT FOUND"
   },
   "lv": {
     "server": "whois.nic.lv",
@@ -781,11 +781,11 @@
   },
   "ly": {
     "server": "whois.nic.ly",
-    "not_found": "Not found"
+    "not_found": "The queried object does not exist"
   },
   "ma": {
     "server": "whois.iam.net.ma",
-    "not_found": "No Objects Found"
+    "not_found": "The queried object does not exist"
   },
   "management": {
     "server": "whois.donuts.co",
@@ -805,7 +805,7 @@
   },
   "me": {
     "server": "whois.nic.me",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "media": {
     "server": "whois.donuts.co",
@@ -817,7 +817,7 @@
   },
   "mg": {
     "server": "whois.nic.mg",
-    "not_found": "Domain Status: Available"
+    "not_found": "The queried object does not exist"
   },
   "miami": {
     "server": "whois-dub.mm-registry.com",
@@ -833,7 +833,7 @@
   },
   "mn": {
     "server": "whois.nic.mn",
-    "not_found": "MATCH"
+    "not_found": "Domain not found."
   },
   "mo": {
     "server": "whois.monic.mo",
@@ -841,7 +841,7 @@
   },
   "mobi": {
     "server": "whois.dotmobiregistry.net",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "moda": {
     "server": "whois.unitedtld.com",
@@ -865,7 +865,7 @@
   },
   "museum": {
     "server": "whois.museum",
-    "not_found": "NOT FOUND."
+    "not_found": "%% NOT FOUND"
   },
   "mx": {
     "server": "whois.mx",
@@ -913,7 +913,7 @@
   },
   "nz": {
     "server": "whois.srs.net.nz",
-    "not_found": "query_status: 260 Will be Available"
+    "not_found": "Not found: "
   },
   "om": {
     "server": "whois.registry.om",
@@ -937,7 +937,7 @@
   },
   "pe": {
     "server": "kero.yachay.pe",
-    "not_found": "Status: Not Registered"
+    "not_found": "Domain Status: No Object Found"
   },
   "pf": {
     "server": "whois.registry.pf",
@@ -973,19 +973,19 @@
   },
   "pm": {
     "server": "whois.nic.pm",
-    "not_found": "No entries found"
+    "not_found": "%% NOT FOUND"
   },
   "post": {
     "server": "whois.dotpostregistry.net",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "pr": {
     "server": "whois.nic.pr",
-    "not_found": "is not registered."
+    "not_found": "Domain not found."
   },
   "pro": {
     "server": "whois.dotproregistry.net",
-    "not_found": "NOT FOUND"
+    "not_found": "Domain not found."
   },
   "productions": {
     "server": "whois.donuts.co",
@@ -1005,7 +1005,7 @@
   },
   "pw": {
     "server": "whois.nic.pw",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "is available for registration"
   },
   "qa": {
     "server": "whois.registry.qa",
@@ -1017,7 +1017,7 @@
   },
   "re": {
     "server": "whois.nic.re",
-    "not_found": "No entries found"
+    "not_found": "%% NOT FOUND"
   },
   "recipes": {
     "server": "whois.donuts.co",
@@ -1073,7 +1073,7 @@
   },
   "ruhr": {
     "server": "whois.nic.ruhr",
-    "not_found": "no matching objects found"
+    "not_found": "DOMAIN NOT FOUND"
   },
   "sa": {
     "server": "whois.nic.net.sa",
@@ -1105,11 +1105,11 @@
   },
   "sg": {
     "server": "whois.sgnic.sg",
-    "not_found": "Domain Not Found"
+    "not_found": "Not found: "
   },
   "sh": {
     "server": "whois.nic.sh",
-    "not_found": "is available for purchase"
+    "not_found": "Domain not found."
   },
   "shoes": {
     "server": "whois.donuts.co",
@@ -1121,7 +1121,7 @@
   },
   "site": {
     "server": "whois.nic.site",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "is available for registration"
   },
   "singles": {
     "server": "whois.donuts.co",
@@ -1129,7 +1129,7 @@
   },
   "sk": {
     "server": "whois.sk-nic.sk",
-    "not_found": "Not found."
+    "not_found": "Domain not found."
   },
   "sm": {
     "server": "whois.nic.sm",
@@ -1141,7 +1141,7 @@
   },
   "so": {
     "server": "whois.nic.so",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "The queried object does not exist"
   },
   "social": {
     "server": "whois.unitedtld.com",
@@ -1205,15 +1205,15 @@
   },
   "tel": {
     "server": "whois.nic.tel",
-    "not_found": "Not found:"
+    "not_found": "The queried object does not exist"
   },
   "tf": {
     "server": "whois.nic.tf",
-    "not_found": "No entries found"
+    "not_found": "%% NOT FOUND"
   },
   "th": {
     "server": "whois.thnic.co.th",
-    "not_found": "No match for"
+    "not_found": "% No match found."
   },
   "tienda": {
     "server": "whois.donuts.co",
@@ -1293,7 +1293,7 @@
   },
   "ug": {
     "server": "whois.co.ug",
-    "not_found": "No entries found for the selected source(s)."
+    "not_found": ">>> Domain not Found"
   },
   "uk": {
     "server": "whois.nic.uk",
@@ -1305,7 +1305,7 @@
   },
   "us": {
     "server": "whois.nic.us",
-    "not_found": "Not found"
+    "not_found": "No Data Found"
   },
   "uy": {
     "server": "whois.nic.org.uy",
@@ -1353,7 +1353,7 @@
   },
   "ve": {
     "server": "whois.nic.ve",
-    "not_found": "No match for"
+    "not_found": "%ERROR:101: no entries found"
   },
   "vegas": {
     "server": "whois.afilias-srs.net",
@@ -1381,7 +1381,7 @@
   },
   "vip": {
     "server": "whois.nic.vip",
-    "not_found": "This domain name has not been registered."
+    "not_found": "No Data Found"
   },
   "vodka": {
     "server": "whois-dub.mm-registry.com",
@@ -1401,7 +1401,7 @@
   },
   "wang": {
     "server": "whois.gtld.knet.cn",
-    "not_found": "No match"
+    "not_found": "The queried object does not exist"
   },
   "watch": {
     "server": "whois.donuts.co",
@@ -1413,15 +1413,15 @@
   },
   "wf": {
     "server": "whois.nic.wf",
-    "not_found": "No entries found in the AFNIC Database."
+    "not_found": "%% NOT FOUND"
   },
   "wien": {
     "server": "whois.nic.wien",
-    "not_found": "No match"
+    "not_found": "No information was found matching that query."
   },
   "wiki": {
     "server": "whois.nic.wiki",
-    "not_found": "DOMAIN NOT FOUND"
+    "not_found": "No Data Found"
   },
   "works": {
     "server": "whois.donuts.co",
@@ -1433,7 +1433,7 @@
   },
   "xxx": {
     "server": "whois.nic.xxx",
-    "not_found": "NOT FOUND"
+    "not_found": "No Data Found"
   },
   "xyz": {
     "server": "whois.nic.xyz",
@@ -1441,7 +1441,7 @@
   },
   "yt": {
     "server": "whois.nic.yt",
-    "not_found": "No entries found in the AFNIC Database."
+    "not_found": "%% NOT FOUND"
   },
   "ryukyu": {
     "server": "whois.nic.ryukyu",
@@ -1461,27 +1461,27 @@
   },
   "co.za": {
     "server": "coza-whois.registry.net.za",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "net.za": {
     "server": "net-whois.registry.net.za",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "org.za": {
     "server": "org-whois.registry.net.za",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "web.za": {
     "server": "web-whois.registry.net.za",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "joburg": {
     "server": "whois.nic.joburg",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "durban": {
     "server": "whois.nic.durban",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   },
   "dev": {
     "server": "whois.nic.google",
@@ -1489,6 +1489,6 @@
   },
   "capetown": {
     "server": "whois.nic.capetown",
-    "not_found": "NOT FOUND"
+    "not_found": "No information was found matching that query."
   }
 }

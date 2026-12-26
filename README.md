@@ -23,6 +23,28 @@ Requires PHP 8.1 or higher.
 
 ## Usage
 
+### RDAP with WHOIS fallback (Recommended)
+
+Uses [RDAP](https://about.icann.org/en/rdap) via the bundled IANA bootstrap registry (1,200+ TLDs, standard HTTP 200/404 status codes) and automatically falls back to WHOIS for ccTLDs not yet covered by RDAP (such as `.de`, `.se`, `.dk`, `.eu`, `.io`, `.me`).
+
+```php
+<?php
+
+require './vendor/autoload.php';
+
+use Helge\Service\DomainAvailability;
+
+$service = DomainAvailability::withRdap();
+
+if ($service->isAvailable("helgesverre.com")) {
+    echo "Domain is available";
+} else {
+    echo "Domain is already taken!";
+}
+```
+
+### WHOIS only (Legacy)
+
 ```php
 <?php
 
@@ -42,11 +64,9 @@ if ($service->isAvailable("helgesverre.com")) {
 } else {
     echo "Domain is already taken!";
 }
-
-
 ```
 
-or look at example.php for a more real world example.
+or look at `example.php` for a more real world example.
 
 
 ## Notes

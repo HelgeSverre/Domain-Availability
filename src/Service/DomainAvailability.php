@@ -3,8 +3,13 @@
 
 namespace Helge\Service;
 
+use Helge\Client\RdapClient;
+use Helge\Client\RdapClientInterface;
+use Helge\Client\SimpleWhoisClient;
 use Helge\Client\WhoisClientInterface;
+use Helge\Loader\JsonLoader;
 use Helge\Loader\LoaderInterface;
+use Helge\Loader\RdapBootstrapLoader;
 use Pdp\Rules;
 
 class DomainAvailability
@@ -15,16 +20,47 @@ class DomainAvailability
     protected $servers;
     protected $publicSuffixListPath;
     protected $rules;
+    protected ?RdapClientInterface $rdapClient = null;
+    protected array $rdapServers = [];
 
     public function __construct(
         WhoisClientInterface $whoisClient,
         LoaderInterface $loader,
-        ?string $publicSuffixListPath = null
+        ?string $publicSuffixListPath = null,
+        ?RdapClientInterface $rdapClient = null,
+        ?LoaderInterface $rdapLoader = null
     ) {
         $this->whoisClient = $whoisClient;
         $this->loader = $loader;
-        $this->servers = $loader->load();
+        $loadedServers = $loader->load();
+        $this->servers = is_array($loadedServers) ? $loadedServers : [];
         $this->publicSuffixListPath = $publicSuffixListPath ?? __DIR__ . '/../data/public_suffix_list.dat';
+        $this->rdapClient = $rdapClient;
+
+        if ($rdapLoader !== null) {
+            $loadedRdap = $rdapLoader->load();
+            $this->rdapServers = is_array($loadedRdap) ? $loadedRdap : [];
+        }
+    }
+
+    /**
+     * Creates a DomainAvailability instance using RDAP (IANA bootstrap, 1,200+ TLDs)
+     * with automatic WHOIS fallback for ccTLDs not yet covered by RDAP.
+     */
+    public static function withRdap(
+        ?RdapClientInterface $rdapClient = null,
+        ?LoaderInterface $rdapLoader = null,
+        ?WhoisClientInterface $whoisClient = null,
+        ?LoaderInterface $whoisLoader = null,
+        ?string $publicSuffixListPath = null
+    ): self {
+        return new self(
+            $whoisClient ?? new SimpleWhoisClient(),
+            $whoisLoader ?? new JsonLoader(__DIR__ . '/../data/servers.json'),
+            $publicSuffixListPath,
+            $rdapClient ?? new RdapClient(),
+            $rdapLoader ?? new RdapBootstrapLoader()
+        );
     }
 
 
@@ -49,6 +85,32 @@ class DomainAvailability
         }
 
         $domainInfo = $this->parse($domain);
+
+        if ($this->rdapClient !== null) {
+            $rdapEndpoint = $this->rdapServers[$domainInfo["tld"]]
+                ?? $this->rdapServers[$domainInfo["top_level_tld"]]
+                ?? null;
+
+            if ($rdapEndpoint !== null) {
+                $statusCode = $this->rdapClient->query($rdapEndpoint, $domainInfo["domain"]);
+
+                if ($statusCode === 404) {
+                    return true;
+                }
+
+                if ($statusCode === 200) {
+                    return false;
+                }
+
+                if ($statusCode === 429) {
+                    throw new \Exception("RDAP rate limit exceeded for that TLD");
+                }
+
+                if (!isset($this->servers[$domainInfo["tld"]])) {
+                    throw new \Exception("RDAP query failed with HTTP status " . $statusCode);
+                }
+            }
+        }
 
         if (!isset($this->servers[$domainInfo["tld"]])) {
             throw new \Exception("No WHOIS entry was found for that TLD");
@@ -92,7 +154,10 @@ class DomainAvailability
      */
     public function supportedTlds()
     {
-        return array_keys($this->servers);
+        return array_values(array_unique(array_merge(
+            array_keys($this->servers),
+            array_keys($this->rdapServers)
+        )));
     }
 
     /**
@@ -114,12 +179,15 @@ class DomainAvailability
             throw new \InvalidArgumentException("Invalid TLD");
         }
 
+        $suffix = $resolved->suffix()->toString();
+        $suffixParts = explode('.', $suffix);
+
         $components = [];
-        $components["tld"]      = $resolved->suffix()->toString();
-        $components["domain"]   = $resolved->registrableDomain()->toString();
+        $components["tld"]           = $suffix;
+        $components["top_level_tld"] = end($suffixParts);
+        $components["domain"]        = $resolved->registrableDomain()->toString();
 
         return $components;
     }
 
 }
-
